@@ -39,7 +39,7 @@ def main():
                     }
                 }
             }
-        ]
+        ],
         choices=[
             {
                 "index": 0,
