@@ -97,7 +97,7 @@ def main():
                         }
                     )
             elif tc.function.name == "Write":
-                with open(args["file_path"]) as f:
+                with open(args["file_path"], "w") as f:
                     result = f.write(args["content"])
                     message.append(
                         {
