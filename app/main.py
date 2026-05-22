@@ -63,6 +63,23 @@ def main():
                             }
                         }
                     }
+                },
+                {
+                    "type": "function",
+                    "function": {
+                        "name": "Bash",
+                        "description": "Excetute a shell command",
+                        "parameters": {
+                            "type": "object",
+                            "required": ["command"],
+                            "properties": {
+                                "command": {
+                                    "type": "string",
+                                    "description": "The command to execute"
+                                }
+                            }
+                        }
+                    }
                 }
             ]
         )
@@ -107,6 +124,16 @@ def main():
                             "content": result,
                         }
                     )
+            elif tc.function.name == "Bash":
+                command = args["command"]
+                result = subprocess.run(command, shell=True, capture_output=True, text=True)
+                message.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": tc.id,
+                        "content": result,
+                    }
+                )
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr) 
