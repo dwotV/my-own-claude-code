@@ -132,7 +132,7 @@ def main():
                     {
                         "role": "tool",
                         "tool_call_id": tc.id,
-                        "content": result,
+                        "content": result.stdout,
                     }
                 )
 
