@@ -100,7 +100,7 @@ def main():
                 with open(args["file_path"], "w") as f:
                     f.write(args["content"])
                     result = f"Successfully wrote to {args['file_path']}"
-                    message.append(
+                    messages.append(
                         {
                             "role": "tool",
                             "tool_call_id": tc.id,
