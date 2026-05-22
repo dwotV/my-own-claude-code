@@ -49,15 +49,14 @@ def main():
             raise RuntimeError("no choices in response")
 
         assistant_message = chat.choices[0].message
-        messages.append(
-            {
-                "role": "assistant",
-                "content": assistant_message.content,
-                "tool_calls": assistant_message.tool_calls,
-            }
-            if assistant_message.tool_calls,
-            else {"role": "assistant", "content": assistant_message.content}
-        )
+
+        assistant_dict = {
+            "role": "assistant",
+            "content": assistant_message.content,
+        }
+        if assistant_message.tool_calls:
+            assistant_dict["tool_calls"] = assistant_message.tool_calls
+        messages.append(assistant_dict)
 
         if not assistant_message.tool_calls and assistant_message.content:
             print(assistant_message.content)
