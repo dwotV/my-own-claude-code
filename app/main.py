@@ -47,13 +47,23 @@ def main():
 
         if not chat.choices or len(chat.choices) == 0:
             raise RuntimeError("no choices in response")
+
+        assistant_message = chat.choices[0].message
+        messages.append(
+            {
+                "role": "tool",
+                "content": assistant_message.content,
+                "tool_calls": assistant_message.tool_calls,
+            }
+            if assistant_message.tool_calls,
+            else {"role": "assistant", "content": assistant_message.content}
+        )
+
+        if not assistant_message.tool_calls and assistant_message.content:
+            print(assistant_message.content)
             break
 
-        if not chat.choices[0].message.tool_calls and chat.choices[0].message.content:
-            print(chat.choices[0].message.content)
-            break
-
-        for tc in chat.choices[0].message.tool_calls or []:
+        for tc in assistant_message.tool_calls or []:
             args = json.loads(tc.function.arguments)
             if tc.function.name == "Read":
                 with open(args["file_path"]) as f:
