@@ -128,7 +128,7 @@ def main():
             elif tc.function.name == "Bash":
                 command = args["command"]
                 result = subprocess.run(command, shell=True, capture_output=True, text=True)
-                message.append(
+                messages.append(
                     {
                         "role": "tool",
                         "tool_call_id": tc.id,
