@@ -98,7 +98,8 @@ def main():
                     )
             elif tc.function.name == "Write":
                 with open(args["file_path"], "w") as f:
-                    result = f.write(args["content"])
+                    f.write(args["content"])
+                    result = f"Successfully wrote to {args['file_path']}"
                     message.append(
                         {
                             "role": "tool",
