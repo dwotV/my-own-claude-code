@@ -104,7 +104,7 @@ def main():
 
         for tc in assistant_message.tool_calls or []:
             args = json.loads(tc.function.arguments)
-            if tc.function.name == "Read":
+            if tc.function.name == "Read"
                 with open(args["file_path"]) as f:
                     result = f.read()
                     messages.append(
